@@ -1,9 +1,16 @@
 name: Ceiling light with RGB ring
 products:
   - id: ol4me2arva8zpjuc
-    manufacturer: Tuya
+    manufacturer: Amaze Fun
     model: Smart Ceiling Light
 entities:
+  - entity: switch
+    name: Main power
+    icon: "mdi:lightbulb-group"
+    dps:
+      - id: 20
+        type: boolean
+        name: switch
   - entity: light
     name: White
     icon: "mdi:ceiling-light"
