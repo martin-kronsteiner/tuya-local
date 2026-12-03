@@ -3,14 +3,14 @@
     "name": "Tuya Local",
     "categories": ["hubs_protocols.wireless_protocols"],
     "codeowners": [
-        "@make-all"
+        "@martin-kronsteiner"
     ],
     "config_flow": true,
     "dependencies": [],
-    "documentation": "https://github.com/make-all/tuya-local",
+    "documentation": "https://github.com/martin-kronsteiner/tuya-local",
     "integration_type": "device",
     "iot_class": "local_push",
-    "issue_tracker": "https://github.com/make-all/tuya-local/issues",
+    "issue_tracker": "https://github.com/martin-kronsteiner/tuya-local/issues",
     "loggers": [
         "tuya_local",
         "tinytuya"

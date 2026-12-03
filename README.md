@@ -17,7 +17,8 @@ The optional dashboard card is a separate **Dashboard** installation from
 
 ![logo](custom_components/tuya_local/brand/icon.svg) 
 
-Please report any [issues](https://github.com/make-all/tuya-local/issues) and feel free to raise [pull requests](https://github.com/make-all/tuya-local/pulls).
+Please report fork-specific [issues](https://github.com/martin-kronsteiner/tuya-local/issues).
+For upstream Tuya Local issues, use [make-all/tuya-local](https://github.com/make-all/tuya-local/issues).
 [Many others](https://github.com/make-all/tuya-local/blob/main/ACKNOWLEDGEMENTS.md) have contributed their help already.
 
 This is a Home Assistant integration to support devices running Tuya
