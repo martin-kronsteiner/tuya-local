@@ -1,3 +1,20 @@
+# Amaze Fun ceiling light fork
+
+This personal fork includes `amaze_fun_ceiling_light.yaml` for the Amaze Fun
+Smart Ceiling Light (product `ol4me2arva8zpjuc`). It provides a shared main
+power switch (DP20), white light (DP107), and RGB ring (DP108).
+
+For a fresh Home Assistant installation, add
+`https://github.com/martin-kronsteiner/tuya-local` as an **Integration** in the
+Marketplace and install it. Do not install this fork alongside the official
+Tuya Local repository: both install the `tuya_local` domain. Updates from
+upstream reach this fork only when its main branch is synchronized.
+
+The optional dashboard card is a separate **Dashboard** installation from
+[HomeAssistantDevices](https://github.com/martin-kronsteiner/HomeAssistantDevices/tree/main/devices/amaze-fun-ceiling-light).
+
+---
+
 ![logo](custom_components/tuya_local/brand/icon.svg) 
 
 Please report any [issues](https://github.com/make-all/tuya-local/issues) and feel free to raise [pull requests](https://github.com/make-all/tuya-local/pulls).
