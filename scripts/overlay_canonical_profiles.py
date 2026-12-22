@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Overlay canonical profiles onto an extracted stable upstream tree; fail closed."""
+
 import argparse
 import pathlib
 import shutil
