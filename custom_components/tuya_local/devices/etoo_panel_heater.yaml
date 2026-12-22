@@ -1,0 +1,28 @@
+name: Panel heater
+products:
+  - id: kjbMbjg6MCr5T28o
+    manufacturer: ETOO
+    model: Panel Heater
+entities:
+  - entity: climate
+    translation_only_key: heater
+    dps:
+      - id: 1
+        name: hvac_mode
+        type: boolean
+        mapping:
+          - dps_val: true
+            value: "heat"
+          - dps_val: false
+            value: "off"
+      - id: 3
+        name: temperature
+        type: integer
+        unit: C
+        range:
+          min: 0
+          max: 37
+      - id: 4
+        name: current_temperature
+        type: integer
+        unit: C

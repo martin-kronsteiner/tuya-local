@@ -5,9 +5,11 @@ on:
   pull_request:
     paths:
       - 'custom_components/tuya_local/devices/*.yaml'
+      - '.github/workflows/yamltests.yml'
   push:
     paths:
       - 'custom_components/tuya_local/devices/*.yaml'
+      - '.github/workflows/yamltests.yml'
 
 jobs:
   tests:
@@ -38,5 +40,24 @@ jobs:
         uses: astral-sh/setup-uv@v10.3.3
       - name: Device configs check with pytest
         run: |
-          uv run pytest tests/test_device_config.py
+          uv sync
+          # Compatibility for the obsolete Bluetooth mock in pytest-homeassistant.
+          # Only adjust the test fixture, never the integration or HA runtime.
+          uv run python - <<'PY'
+          import importlib.util
+          from pathlib import Path
+          import habluetooth.util
+
+          if not hasattr(habluetooth.util, "recover_adapter"):
+              spec = importlib.util.find_spec("pytest_homeassistant")
+              path = Path(spec.origin).with_name("plugins.py")
+              source = path.read_text()
+              old = 'patch("habluetooth.util.recover_adapter")'
+              new = 'patch("habluetooth.util.recover_adapter", create=True)'
+              if source.count(old) == 1:
+                  path.write_text(source.replace(old, new))
+              elif source.count(new) != 1:
+                  raise RuntimeError("Unexpected Bluetooth fixture; review compatibility")
+          PY
+          uv run pytest -x tests/test_device_config.py
           uv run untranslated_entities

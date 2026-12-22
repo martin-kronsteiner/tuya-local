@@ -11,10 +11,10 @@ import tinytuya
 from homeassistant.const import (
     CONF_HOST,
     CONF_NAME,
-    EVENT_HOMEASSISTANT_STARTED,
     EVENT_HOMEASSISTANT_STOP,
 )
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers.start import async_at_started
 
 from .const import (
     API_PROTOCOL_VERSIONS,
@@ -139,6 +139,11 @@ class TuyaLocalDevice(object):
         if self._api.parent:
             # Retries cause problems for other children of the parent device
             self._api.parent.set_socketRetryLimit(1)
+        # Don't strip spaces from values and keys. tinytuya by default runs
+        # replace(" ", "") on json encoded data it sends to the device. This is
+        # clearly wrong, but they have taken an overly conservative approach to
+        # fixing it by making the fix "opt-in".
+        self._api.set_preserve_spaces(True)
 
         self._refresh_task = None
         self._protocol_configured = protocol_version
@@ -209,15 +214,8 @@ class TuyaLocalDevice(object):
     def start(self):
         if self._hass.is_stopping:
             return
-        elif self._hass.is_running:
-            if self._startup_listener:
-                self._startup_listener()
-                self._startup_listener = None
-            self.actually_start()
         else:
-            self._startup_listener = self._hass.bus.async_listen_once(
-                EVENT_HOMEASSISTANT_STARTED, self.actually_start
-            )
+            self._startup_listener = async_at_started(self._hass, self.actually_start)
 
     async def async_stop(self, event=None):
         _LOGGER.debug("Stopping monitor loop for %s", self.name)
@@ -225,15 +223,15 @@ class TuyaLocalDevice(object):
         self._children.clear()
         self._force_dps.clear()
         if self._refresh_task:
-            # Prevent any internal tinytuya retries
-            self._api.set_socketRetryLimit(0)
             self._api.set_socketPersistent(False)
             if self._api.parent:
-                self._api.parent.set_socketRetryLimit(0)
                 self._api.parent.set_socketPersistent(False)
             await self._refresh_task
         _LOGGER.debug("Monitor loop for %s stopped", self.name)
         self._refresh_task = None
+        if self._startup_listener:
+            self._startup_listener()
+            self._startup_listener = None
 
     def register_entity(self, entity):
         # If this is the first child entity to register, and HA is still
@@ -772,13 +770,10 @@ class TuyaLocalDevice(object):
 
     def _get_pending_updates(self):
         now = time()
-        # sort pending updates according to their API identifier
-        pending_updates_sorted = sorted(
-            self._pending_updates.items(), key=lambda x: int(x[0])
-        )
+        # filter out any sent and timed out updates
         self._pending_updates = {
             key: value
-            for key, value in pending_updates_sorted
+            for key, value in self._pending_updates.items()
             if not value["sent"]
             or now - value.get("updated_at", 0) < self._FAKE_IT_TIMEOUT
         }

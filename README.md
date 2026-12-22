@@ -1,6 +1,7 @@
-# Amaze Fun ceiling light fork
+# Tuya Local – HomeAssistantDevices fork
 
-Dieser Fork enthält das Geräteprofil `amaze_fun_ceiling_light.yaml` für die
+Dieser Fork enthält Geräteprofile für die ETOO-Infrarotheizung und die
+Amaze-Fun-Deckenleuchte. Das Profil `amaze_fun_ceiling_light.yaml` unterstützt die
 Amaze-Fun-Deckenleuchte (Produkt-ID `ol4me2arva8zpjuc`): Hauptschalter,
 weißes Licht und Farbring. Home Assistant **2026.11 oder neuer** wird benötigt.
 
@@ -27,7 +28,7 @@ erst nach einem Abgleich in diesem Fork an.
 
 ## English summary
 
-This fork adds the Amaze Fun Smart Ceiling Light profile (product
+This fork adds profiles for the ETOO infrared heater and the Amaze Fun Smart Ceiling Light (product
 `ol4me2arva8zpjuc`) with shared main power (DP20), white light (DP107), and
 RGB ring (DP108). For a fresh install, add this fork URL as an **Integration**
 in the Marketplace. Do not install it alongside official Tuya Local.
@@ -38,8 +39,7 @@ The optional dashboard card is a separate **Dashboard** install from
 
 ![logo](custom_components/tuya_local/brand/icon.svg) 
 
-Please report fork-specific [issues](https://github.com/martin-kronsteiner/tuya-local/issues).
-For upstream Tuya Local issues, use [make-all/tuya-local](https://github.com/make-all/tuya-local/issues).
+Please report fork-specific [issues](https://github.com/martin-kronsteiner/tuya-local/issues). For upstream issues, use [make-all/tuya-local](https://github.com/make-all/tuya-local/issues).
 [Many others](https://github.com/make-all/tuya-local/blob/main/ACKNOWLEDGEMENTS.md) have contributed their help already.
 
 This is a Home Assistant integration to support devices running Tuya
