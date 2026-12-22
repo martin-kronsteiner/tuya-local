@@ -56,9 +56,11 @@ jobs:
               path = Path(spec.origin).with_name("plugins.py")
               source = path.read_text()
               old = 'patch("habluetooth.util.recover_adapter")'
-              if source.count(old) != 1:
+              new = 'patch("habluetooth.util.recover_adapter", create=True)'
+              if source.count(old) == 1:
+                  path.write_text(source.replace(old, new))
+              elif source.count(new) != 1:
                   raise RuntimeError("Unexpected Bluetooth fixture; review compatibility")
-              path.write_text(source.replace(old, 'patch("habluetooth.util.recover_adapter", create=True)'))
           PY
           uv run pytest --cov=custom_components/tuya_local --cov-report term:skip-covered --junit-xml=test-results.xml
       - name: Surface results
