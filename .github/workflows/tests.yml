@@ -42,7 +42,25 @@ jobs:
           sudo apt-get update
           sudo apt-get install libturbojpeg0
       - name: Full test with pytest
-        run: uv run pytest -x --tb=short --cov=custom_components/tuya_local --cov-report term:skip-covered --junit-xml=test-results.xml
+        run: |
+          uv sync
+          # Compatibility for the obsolete Bluetooth mock in pytest-homeassistant.
+          # Only adjust the test fixture, never the integration or HA runtime.
+          uv run python - <<'PY'
+          import importlib.util
+          from pathlib import Path
+          import habluetooth.util
+
+          if not hasattr(habluetooth.util, "recover_adapter"):
+              spec = importlib.util.find_spec("pytest_homeassistant")
+              path = Path(spec.origin).with_name("plugins.py")
+              source = path.read_text()
+              old = 'patch("habluetooth.util.recover_adapter")'
+              if source.count(old) != 1:
+                  raise RuntimeError("Unexpected Bluetooth fixture; review compatibility")
+              path.write_text(source.replace(old, 'patch("habluetooth.util.recover_adapter", create=True)'))
+          PY
+          uv run pytest -x --tb=short --cov=custom_components/tuya_local --cov-report term:skip-covered --junit-xml=test-results.xml
       - name: Surface results
         if: always()
         uses: pmeier/pytest-results-action@main
