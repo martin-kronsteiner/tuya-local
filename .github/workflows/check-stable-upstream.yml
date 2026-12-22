@@ -1,0 +1,38 @@
+name: Check stable upstream
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compare stable release and canonical profiles
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=$(gh api repos/make-all/tuya-local/releases/latest --jq '.tag_name')
+          [[ "$tag" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          version=$(jq -r .version custom_components/tuya_local/manifest.json)
+          echo "Upstream: $tag; installed source: $version" >> "$GITHUB_STEP_SUMMARY"
+          source_sha=$(gh api repos/martin-kronsteiner/HomeAssistantDevices/commits/main --jq .sha)
+          changed=0
+          for pair in amaze-fun-ceiling-light:amaze_fun_ceiling_light etoo-panel-heater:etoo_panel_heater; do
+            dir=${pair%:*}
+            file=${pair#*:}.yaml
+            curl -fsSL "https://raw.githubusercontent.com/martin-kronsteiner/HomeAssistantDevices/$source_sha/devices/$dir/tuya-local/$file" -o "/tmp/$file"
+            if ! cmp -s "/tmp/$file" "custom_components/tuya_local/devices/$file"; then
+              echo "Profile changed: $file" >> "$GITHUB_STEP_SUMMARY"
+              changed=1
+            fi
+          done
+          if [[ "$tag" != "$version" || "$changed" != 0 ]]; then
+            echo "::warning::New candidate required; no release published"
+          else
+            echo "No update required" >> "$GITHUB_STEP_SUMMARY"
+          fi
