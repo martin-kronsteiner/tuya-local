@@ -60,7 +60,7 @@ jobs:
                   raise RuntimeError("Unexpected Bluetooth fixture; review compatibility")
               path.write_text(source.replace(old, 'patch("habluetooth.util.recover_adapter", create=True)'))
           PY
-          uv run pytest -x --tb=short --cov=custom_components/tuya_local --cov-report term:skip-covered --junit-xml=test-results.xml
+          uv run pytest --cov=custom_components/tuya_local --cov-report term:skip-covered --junit-xml=test-results.xml
       - name: Surface results
         if: always()
         uses: pmeier/pytest-results-action@main
