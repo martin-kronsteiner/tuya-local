@@ -6,10 +6,12 @@ on:
     paths:
       - '**.py'
       - 'pyproject.toml'
+      - '.github/workflows/tests.yml'
   push:
     paths:
       - '**.py'
       - 'pyproject.toml'
+      - '.github/workflows/tests.yml'
 
 jobs:
   tests:
