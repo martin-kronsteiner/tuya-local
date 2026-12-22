@@ -3,6 +3,7 @@
 import argparse
 import pathlib
 import shutil
+
 import yaml
 
 PROFILES = {
@@ -10,9 +11,11 @@ PROFILES = {
     "etoo-panel-heater": "etoo_panel_heater.yaml",
 }
 
+
 def product_ids(path):
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     return {str(p["id"]) for p in (data.get("products") or []) if "id" in p}
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -42,6 +45,7 @@ def main():
     for source, destination in pending:
         shutil.copyfile(source, destination)
         print(f"Added {destination.name}")
+
 
 if __name__ == "__main__":
     main()
